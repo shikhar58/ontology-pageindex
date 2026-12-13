@@ -165,7 +165,7 @@ def write_audit(path: Path, sample: list[Question], docs_dir: Path) -> None:
                 hits += 1
                 if not first:
                     first = re.sub(r"\s+", " ", text[max(0, m.start() - 60):m.end() + 60]).replace("|", "/")
-        lines.append(f"| {q.id} | {q.category} | {', '.join(words)} | {hits} | {first[:140]} | {verdicts.get(q.id, "")} |")
+        lines.append(f"| {q.id} | {q.category} | {', '.join(words)} | {hits} | {first[:140]} | {verdicts.get(q.id, '')} |")
     done = [verdicts[q.id] for q in sample if q.id in verdicts]
     ok = sum(v.startswith("consistent") for v in done)
     lines += ["", f"Reviewed {len(done)} of {len(sample)}: {ok} consistent with the absence label, "
