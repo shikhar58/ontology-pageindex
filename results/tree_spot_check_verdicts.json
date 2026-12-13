@@ -1,0 +1,13 @@
+{
+ "_note": "Top-level sections compared with each contract's own table of contents / numbering (2026-12-13, checked by Claude; numbering contiguous and titles match unless noted).",
+ "maud_056": "correct: Articles 1-9 with titles",
+ "maud_059": "wrong: the source text has lost the heading lines for Articles 1-5 and 8 (they survive only in the table of contents), so only Articles 6-7 are found",
+ "maud_117": "correct: Articles 1-9 and Annex A",
+ "maud_146": "correct: Articles 1-9 and Exhibit A",
+ "maud_130": "correct: Articles 1-8",
+ "cuad_488": "correct: sections 1-8",
+ "cuad_493": "correct: Articles 1-9 and Exhibits A-B",
+ "cuad_115": "correct: Articles 1-20; exhibits appear twice because the contract lists them before attaching them",
+ "cuad_370": "correct: sections 1-10",
+ "cuad_136": "correct: sections 1-21"
+}

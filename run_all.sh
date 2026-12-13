@@ -16,6 +16,7 @@ python3 pipeline/select_docs.py $LIMIT_ARG     # 1  select documents, assign spl
 python3 pipeline/build_questions.py            # 1b answerable / unanswerable / cross-doc sets
 python3 pipeline/to_markdown.py                # 2  heading normaliser            (P1)
 python3 pipeline/build_trees.py                # 3  PageIndex trees               (P1)
+python3 pipeline/check_trees.py                # 3b tree integrity, navigability, spot check
 python3 pipeline/induce_ontology.py            # 4  ontology + concept index      (P2)
 python3 pipeline/retrieve.py                   # 6  ontology-guided retrieval     (P3)
 python3 pipeline/baselines.py                  # 7  baselines                     (P4)

@@ -1,0 +1,19 @@
+{
+ "documents": 120,
+ "nodes_total": 10173,
+ "nodes_median_per_doc": 86.0,
+ "integrity_errors": {},
+ "gold_spans_crossing_top_level_nodes": 0,
+ "navigability": {
+  "maud": {
+   "spans": 1291,
+   "share_in_node_le_10pct": 0.861,
+   "median_node_share_of_doc": 0.0313
+  },
+  "cuad": {
+   "spans": 520,
+   "share_in_node_le_10pct": 0.856,
+   "median_node_share_of_doc": 0.0275
+  }
+ }
+}

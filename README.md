@@ -11,7 +11,7 @@ Proof of concept on public legal contracts only (CUAD and MAUD, CC BY 4.0).
 | Phase | Scope | State |
 | --- | --- | --- |
 | P0 Setup | repo, config, LLM gateway, data, question sets, evaluator, CI | **done** |
-| P1 Indexing | heading normaliser, PageIndex trees | stub |
+| P1 Indexing | heading normaliser, PageIndex trees, tree checks | **done** (summaries need an API key) |
 | P2 Ontology | structural ontology induction + scoring (gate G1) | stub |
 | P3 Retrieval | concept mapper, retriever, verifier, abstention (gate G2) | stub |
 | P4 Evaluation | vector RAG + vanilla PageIndex baselines, full results | BM25 baseline done |
@@ -70,8 +70,9 @@ ontopi/              shared library: config, LLM gateway, spans, datasets, schem
 pipeline/            one script per stage, run in order by run_all.sh
   select_docs.py     1   select documents, assign splits
   build_questions.py 1b  question sets + absence audit
-  to_markdown.py     2   heading normaliser          (P1, stub)
-  build_trees.py     3   PageIndex trees             (P1, stub)
+  to_markdown.py     2   heading normaliser -> markdown + offsets
+  build_trees.py     3   PageIndex trees with character offsets and summaries
+  check_trees.py     3b  tree integrity, navigability vs gold spans, spot check
   induce_ontology.py 4   ontology + concept index    (P2, stub)
   retrieve.py        6   ontology-guided retrieval   (P3, stub)
   baselines.py       7   BM25 now; vector RAG + PageIndex in P4
@@ -79,6 +80,30 @@ pipeline/            one script per stage, run in order by run_all.sh
 questions/           released question sets
 tests/               unit tests
 ```
+
+## Trees (P1)
+
+PageIndex's markdown mode builds the tree from `#` heading levels, so the work is in
+`ontopi/headings.py`: it finds Articles, Sections, numbered clauses, exhibits and recitals in
+PDF-converted text, drops table-of-contents copies, splits headings glued mid-line, and keeps the
+longest run of increasing section numbers so lists and cross-references are not mistaken for
+headings. Every tree node carries character offsets into the original text.
+
+Results on the 120 documents (`results/tree_quality.json`, `results/tree_spot_check.md`):
+
+| Check | MAUD | CUAD |
+| --- | --- | --- |
+| Median nodes per document | 90.5 | 54.5 |
+| Gold spans inside a node covering <= 10% of the contract | 86.1% | 85.6% |
+| Median share of the contract covered by that node | 3.1% | 2.8% |
+| Integrity errors (offsets, nesting, coverage) | 0 | 0 |
+
+Spot check of 10 sampled documents against their own tables of contents: 9 correct. The miss
+(maud_059) is a source-text problem: the conversion dropped most Article heading lines, which
+survive only in its table of contents.
+
+Node summaries follow PageIndex: short sections are their own summary, longer ones get an LLM
+summary through the gateway. With the offline `mock` provider they fall back to the first 60 words.
 
 ## LLM gateway
 
