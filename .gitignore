@@ -1,0 +1,13 @@
+# datasets and everything derived from them are rebuilt by run_all.sh
+data/raw/
+data/docs/
+data/md/
+data/trees/
+data/ontology/
+runs/
+cache/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

@@ -1,0 +1,53 @@
+{
+ "split": "test",
+ "config_hash": "b7a70e8da4c5",
+ "n_questions": 176,
+ "methods": {
+  "bm25": {
+   "llm_calls": 0.0,
+   "tokens": 0.0,
+   "cost_usd": 0.0,
+   "abstain_rate": 0.0,
+   "hit@1": 0.2583,
+   "hit@3": 0.375,
+   "char_recall@3": 0.3012,
+   "char_precision@3": 0.0774,
+   "cross_precision": 0.4348,
+   "cross_recall": 0.7487,
+   "cross_f1": 0.483,
+   "false_answer_rate": 1.0,
+   "n_missing": 0
+  },
+  "ontology_pageindex": {
+   "llm_calls": 1.0,
+   "tokens": 53.2102,
+   "cost_usd": 0.0,
+   "abstain_rate": 0.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "char_recall@3": 1.0,
+   "char_precision@3": 0.0088,
+   "cross_precision": 0.3792,
+   "cross_recall": 1.0,
+   "cross_f1": 0.5257,
+   "false_answer_rate": 1.0,
+   "n_missing": 0
+  }
+ },
+ "llm_usage_by_stage": {
+  "build_trees": {
+   "calls": 122,
+   "cache_hits": 1,
+   "input_tokens": 123220,
+   "output_tokens": 732,
+   "cost_usd": 0.0
+  },
+  "ontology_pageindex": {
+   "calls": 801,
+   "cache_hits": 728,
+   "input_tokens": 38493,
+   "output_tokens": 4806,
+   "cost_usd": 0.0
+  }
+ }
+}

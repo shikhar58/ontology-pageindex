@@ -1,0 +1,5 @@
+pyyaml>=6.0
+pytest>=8.0
+# Model providers (only the one named in config.yaml is imported)
+anthropic>=0.40
+openai>=1.50

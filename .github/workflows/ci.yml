@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Cache datasets
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-data-v1
+      - name: Smoke run (1 MAUD + 1 CUAD document, mock LLM)
+        run: LIMIT=1 SPLIT=all ./run_all.sh

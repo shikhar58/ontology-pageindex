@@ -1,0 +1,47 @@
+# Single source of truth for every run. Each run records the hash of this file.
+project: ontology-pageindex
+seed: 13
+
+paths:
+  raw: data/raw              # dataset downloads (git-ignored)
+  docs: data/docs            # selected documents, one .txt per doc (git-ignored)
+  md: data/md                # normalised markdown (P1)
+  trees: data/trees          # PageIndex trees (P1)
+  ontology: data/ontology    # learned ontology + concept index (P2)
+  questions: questions       # released question sets
+  runs: runs                 # per-question outputs of every method
+  results: results           # metrics, tables, charts
+  logs: logs                 # LLM call log
+  cache: cache               # LLM response cache
+
+llm:
+  provider: mock             # mock | anthropic | openai  (mock = offline, deterministic, used in CI)
+  model: claude-haiku-4-5    # any model id the provider accepts
+  temperature: 0.0
+  max_tokens: 1024
+  # USD per 1M tokens, used for cost logging. Update to your provider's current prices.
+  pricing:
+    claude-haiku-4-5: {input: 1.00, output: 5.00}
+    gpt-4.1-mini: {input: 0.40, output: 1.60}
+    mock: {input: 0.0, output: 0.0}
+
+selection:
+  maud_docs: 60
+  cuad_docs: 60
+  cuad_min_headings: 12      # numbered/titled section lines a CUAD contract needs to qualify
+  cuad_min_chars: 15000      # skip very short contracts: nothing to navigate
+  maud_min_located_spans: 15 # MAUD contracts need this many deal-point excerpts located in the text
+
+splits:                      # by document, per corpus
+  induce: 0.6
+  tune: 0.2
+  test: 0.2
+
+questions:
+  maud_answerable_per_doc: 6
+  cuad_answerable_per_doc: 4
+  cuad_unanswerable_per_doc: 3
+  cuad_unanswerable_min_prevalence: 0.25   # only ask about clauses that are common elsewhere
+  cross_doc_questions: 20
+  # CUAD categories that are metadata rather than clauses; excluded from questions
+  cuad_excluded_categories: [Document Name, Parties, Agreement Date, Effective Date, Expiration Date]
